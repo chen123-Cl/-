@@ -1,0 +1,29 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">课题管理</view>
+    <view class="page-subtitle">审核与管理所有课题</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="loading-spinner"></view>
+  </view>
+  <view wx:elif="{{list.length === 0}}" class="empty-box">
+    <text class="empty-icon">🎯</text>
+    <text class="empty-text">暂无课题数据</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{list}}" wx:key="id">
+      <view class="topic-top">
+        <view class="topic-title">{{item.title}}</view>
+        <view class="btn-sm {{item.statusClass === 'tag-pass' ? 'btn-pass' : 'btn-reject'}}" style="font-size:22rpx;white-space:nowrap;">{{item.statusText}}</view>
+      </view>
+      <view class="topic-teacher">教师: {{item.teacherName}} | 已选: {{item.currentStudents}}/{{item.maxStudents}}</view>
+      <view wx:if="{{item.status === 0}}" class="topic-bottom">
+        <view class="topic-btns">
+          <button class="btn-sm btn-pass" bindtap="review" data-id="{{item.id}}" data-status="1">通过</button>
+          <button class="btn-sm btn-reject" bindtap="review" data-id="{{item.id}}" data-status="2">拒绝</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

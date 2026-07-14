@@ -1,0 +1,43 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">专业管理</view>
+    <view class="page-subtitle">管理专业信息</view>
+  </view>
+
+  <button class="toggle-btn" bindtap="toggleForm">{{showForm ? '收起表单' : '添加专业'}}</button>
+
+  <view wx:if="{{showForm}}" class="form-card">
+    <view class="form-group">
+      <text class="form-label">专业名称</text>
+      <input class="form-input" placeholder="请输入" value="{{form.name}}" bindinput="onInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">专业代码</text>
+      <input class="form-input" placeholder="请输入" value="{{form.code}}" bindinput="onInput" data-field="code" />
+    </view>
+    <button class="btn-success" bindtap="submit">提交</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="loading-spinner"></view>
+  </view>
+  <view wx:elif="{{list.length === 0}}" class="empty-box">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无专业数据</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{list}}" wx:key="id">
+      <view class="topic-top">
+        <view style="flex:1;">
+          <view class="topic-title">{{item.name}}</view>
+          <view class="topic-teacher">代码: {{item.code}}</view>
+        </view>
+      </view>
+      <view class="topic-bottom">
+        <view class="topic-btns">
+          <button class="btn-sm btn-reject" bindtap="deleteItem" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

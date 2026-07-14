@@ -1,0 +1,29 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">答辩信息</view>
+    <view class="page-subtitle">查看你的答辩安排和成绩</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box"><view class="loading-spinner"></view></view>
+  <view wx:elif="{{!defenseInfo}}" class="empty-box">
+    <text class="empty-icon">🎯</text><text class="empty-text">暂无答辩信息</text>
+  </view>
+  <view wx:else>
+    <view class="info-card">
+      <view class="info-title">答辩安排</view>
+      <view class="info-row"><text class="info-label">答辩小组</text><text class="info-value">{{defenseInfo.groupName}}</text></view>
+      <view class="info-row"><text class="info-label">答辩时间</text><text class="info-value">{{defenseInfo.defenseTime || '待安排'}}</text></view>
+      <view class="info-row"><text class="info-label">答辩地点</text><text class="info-value">{{defenseInfo.location || '待安排'}}</text></view>
+      <view class="info-row"><text class="info-label">答辩顺序</text><text class="info-value highlight">第{{defenseInfo.sortOrder}}位</text></view>
+      <view class="info-row"><text class="info-label">评委教师</text><text class="info-value">{{defenseInfo.teacherName}}</text></view>
+    </view>
+
+    <view wx:if="{{scores.length > 0}}" class="info-card">
+      <view class="info-title">答辩成绩</view>
+      <view class="score-item" wx:for="{{scores}}" wx:key="id">
+        <view class="score-teacher">{{item.teacherName}}</view>
+        <view class="score-value">{{item.score}} 分</view>
+      </view>
+    </view>
+  </view>
+</view>

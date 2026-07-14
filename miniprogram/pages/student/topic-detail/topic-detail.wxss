@@ -1,0 +1,20 @@
+.info-row {
+  display: flex;
+  padding: 12rpx 0;
+  font-size: 28rpx;
+}
+
+.label {
+  color: #999;
+  width: 160rpx;
+}
+
+.content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.btn-box {
+  padding: 30rpx 0;
+}

@@ -1,0 +1,49 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">班级管理</view>
+    <view class="page-subtitle">管理班级信息</view>
+  </view>
+
+  <button class="toggle-btn" bindtap="toggleForm">{{showForm ? '收起表单' : '添加班级'}}</button>
+
+  <view wx:if="{{showForm}}" class="form-card">
+    <view class="form-group">
+      <text class="form-label">班级名称</text>
+      <input class="form-input" placeholder="请输入" value="{{form.name}}" bindinput="onInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">所属专业</text>
+      <picker range="{{majors}}" range-key="name" bindchange="onMajorChange">
+        <view class="form-input">请选择专业</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">年级</text>
+      <input class="form-input" type="number" placeholder="请输入" value="{{form.grade}}" bindinput="onInput" data-field="grade" />
+    </view>
+    <button class="btn-success" bindtap="submit">提交</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="loading-spinner"></view>
+  </view>
+  <view wx:elif="{{list.length === 0}}" class="empty-box">
+    <text class="empty-icon">👥</text>
+    <text class="empty-text">暂无班级数据</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{list}}" wx:key="id">
+      <view class="topic-top">
+        <view style="flex:1;">
+          <view class="topic-title">{{item.name}}</view>
+          <view class="topic-teacher">{{item.majorName || ''}} | {{item.grade}}级</view>
+        </view>
+      </view>
+      <view class="topic-bottom">
+        <view class="topic-btns">
+          <button class="btn-sm btn-reject" bindtap="deleteItem" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

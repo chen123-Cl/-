@@ -1,0 +1,35 @@
+<view class="index-page">
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="user-card">
+      <view class="avatar-wrap">
+        <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" class="avatar-img"></image>
+        <view wx:else class="avatar-default">{{userInfo.name[0]}}</view>
+      </view>
+      <view class="user-info">
+        <view class="user-name">{{userInfo.name}}</view>
+        <view class="user-role-badge">{{roleText}}</view>
+      </view>
+    </view>
+    <view class="user-detail" wx:if="{{userInfo.username}}">
+      <text class="detail-label">工号/学号</text>
+      <text class="detail-value">{{userInfo.username}}</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-title">功能菜单</view>
+    <view class="menu-grid">
+      <view class="menu-item" wx:for="{{menus}}" wx:key="title" bindtap="goToPage" data-url="{{item.url}}">
+        <view class="menu-icon-wrap" style="background: {{item.bg}};">
+          <text class="menu-emoji">{{item.icon}}</text>
+        </view>
+        <view class="menu-text">{{item.title}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="logout-wrap">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</view>

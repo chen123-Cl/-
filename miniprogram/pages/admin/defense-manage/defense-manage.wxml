@@ -1,0 +1,69 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">答辩管理</view>
+    <view class="page-subtitle">管理答辩批次与分组</view>
+  </view>
+
+  <button class="toggle-btn" bindtap="toggleBatchForm">{{showBatchForm ? '收起表单' : '创建答辩批次'}}</button>
+
+  <view wx:if="{{showBatchForm}}" class="form-card">
+    <view class="form-group">
+      <text class="form-label">批次名称</text>
+      <input class="form-input" placeholder="请输入" value="{{batchForm.name}}" bindinput="onBatchInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">届次</text>
+      <input class="form-input" placeholder="如2026" value="{{batchForm.year}}" bindinput="onBatchInput" data-field="year" />
+    </view>
+    <button class="btn-success" bindtap="submitBatch">提交</button>
+  </view>
+
+  <view wx:if="{{batches.length > 0}}">
+    <view class="topic-card" wx:for="{{batches}}" wx:key="id" bindtap="selectBatch" data-item="{{item}}">
+      <view class="topic-top">
+        <view style="flex:1;">
+          <view class="topic-title">{{item.name}}</view>
+          <view class="topic-teacher">{{item.year}}届</view>
+        </view>
+        <view class="btn-sm {{selectedBatch.id === item.id ? 'btn-sm-selected' : 'btn-sm-default'}}">
+          {{selectedBatch.id === item.id ? '已选' : '选择'}}
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{batches.length === 0 && !loading}}" class="empty-box">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无答辩批次</text>
+  </view>
+
+  <view wx:if="{{selectedBatch}}">
+    <button class="toggle-btn" bindtap="toggleGroupForm" style="margin-top:24rpx;">{{showGroupForm ? '收起表单' : '添加答辩组'}}</button>
+
+    <view wx:if="{{showGroupForm}}" class="form-card">
+      <view class="form-group">
+        <text class="form-label">组名</text>
+        <input class="form-input" placeholder="请输入" value="{{groupForm.groupName}}" bindinput="onGroupInput" data-field="groupName" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">地点</text>
+        <input class="form-input" placeholder="请输入" value="{{groupForm.location}}" bindinput="onGroupInput" data-field="location" />
+      </view>
+      <button class="btn-success" bindtap="submitGroup">提交</button>
+    </view>
+
+    <view wx:if="{{groups.length > 0}}">
+      <view class="topic-card" wx:for="{{groups}}" wx:key="id">
+        <view class="topic-top">
+          <view style="flex:1;">
+            <view class="topic-title">{{item.groupName}}</view>
+            <view class="topic-teacher">{{item.location || '待安排'}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{groups.length === 0}}" class="empty-box">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text">暂无答辩组</text>
+    </view>
+  </view>
+</view>

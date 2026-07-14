@@ -1,0 +1,21 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">公告通知</view>
+    <view class="page-subtitle">查看最新公告</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box"><view class="loading-spinner"></view></view>
+  <view wx:elif="{{announcements.length === 0}}" class="empty-box">
+    <text class="empty-icon">🔔</text><text class="empty-text">暂无公告</text>
+  </view>
+  <view wx:else>
+    <view class="announce-card" wx:for="{{announcements}}" wx:key="id">
+      <view class="announce-dot"></view>
+      <view class="announce-content">
+        <view class="announce-title">{{item.title}}</view>
+        <view class="announce-time">{{item.createTimeText}}</view>
+        <view class="announce-text">{{item.content}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+<view class="login-page">
+  <view class="login-bg"></view>
+  <view class="login-content">
+    <view class="logo-area">
+      <view class="logo-icon">🎓</view>
+      <view class="logo-title">毕业设计管理系统</view>
+      <view class="logo-subtitle">Graduation Design Management</view>
+    </view>
+
+    <view class="login-card">
+      <view class="login-form">
+        <view class="input-group">
+          <view class="input-icon">👤</view>
+          <input class="login-input" placeholder="请输入用户名/学号/工号" value="{{username}}" bindinput="onUsernameInput" />
+        </view>
+        <view class="input-group">
+          <view class="input-icon">🔒</view>
+          <input class="login-input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+        </view>
+        <button class="login-btn" bindtap="accountLogin">登 录</button>
+      </view>
+    </view>
+
+
+  </view>
+</view>

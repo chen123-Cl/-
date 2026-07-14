@@ -1,0 +1,36 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">可选课题</view>
+    <view class="page-subtitle">选择你感兴趣的毕业设计课题</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{topicList.length === 0}}" class="empty-box">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无可选课题</text>
+  </view>
+
+  <view wx:else class="topic-list">
+    <view class="topic-card" wx:for="{{topicList}}" wx:key="id">
+      <view class="topic-top">
+        <view class="topic-title">{{item.title}}</view>
+        <view class="tag {{item.status === 1 ? 'tag-pass' : item.status === 2 ? 'tag-reject' : 'tag-pending'}}">
+          {{item.status === 1 ? '通过' : item.status === 2 ? '拒绝' : '待审核'}}
+        </view>
+      </view>
+      <view class="topic-teacher">👤 指导教师: {{item.teacherName}}</view>
+      <view class="topic-desc">{{item.description}}</view>
+      <view class="topic-bottom">
+        <view class="topic-count">已选 {{item.currentStudents}}/{{item.maxStudents}} 人</view>
+        <view class="topic-btns">
+          <button class="btn-sm btn-outline" bindtap="goToDetail" data-id="{{item.id}}">详情</button>
+          <button wx:if="{{item.status === 1 && item.currentStudents < item.maxStudents}}" class="btn-sm btn-fill" bindtap="selectTopic" data-id="{{item.id}}">选题</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

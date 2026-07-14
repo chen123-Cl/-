@@ -1,0 +1,40 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">论文提交</view>
+    <view class="page-subtitle">上传和管理你的毕业论文</view>
+  </view>
+
+  <button class="toggle-btn" bindtap="toggleForm">
+    <text>{{showForm ? '收起' : '+ 上传论文'}}</text>
+  </button>
+
+  <view wx:if="{{showForm}}" class="form-card">
+    <view class="form-group">
+      <text class="form-label">论文题目</text>
+      <input class="form-input" placeholder="请输入论文题目" value="{{form.title}}" bindinput="onTitleInput" />
+    </view>
+    <view class="form-group">
+      <button class="upload-btn" bindtap="chooseFile">📎 选择文件</button>
+      <view wx:if="{{form.fileUrl}}" class="upload-tip">✅ 已选择文件</view>
+    </view>
+    <button class="btn-success" bindtap="submit">提交</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box"><view class="loading-spinner"></view></view>
+  <view wx:elif="{{theses.length === 0}}" class="empty-box">
+    <text class="empty-icon">📄</text><text class="empty-text">暂无论文记录</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{theses}}" wx:key="id">
+      <view class="topic-top">
+        <view class="topic-title">{{item.title}}</view>
+        <view class="tag {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="topic-teacher">版本: V{{item.version}} | {{item.createTimeText}}</view>
+      <view wx:if="{{item.plagiarismRate}}" class="topic-desc">查重率: {{item.plagiarismRate}}%</view>
+      <view wx:if="{{item.teacherComment}}" class="comment-box">
+        <text class="comment-label">评阅意见</text>{{item.teacherComment}}
+      </view>
+    </view>
+  </view>
+</view>

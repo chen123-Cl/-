@@ -1,0 +1,35 @@
+<view class="container" wx:if="{{topic}}">
+  <view class="card">
+    <view class="section-title">{{topic.title}}</view>
+    <view class="info-row">
+      <text class="label">指导教师:</text>
+      <text>{{topic.teacherName}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">最大人数:</text>
+      <text>{{topic.maxStudents}}人</text>
+    </view>
+    <view class="info-row">
+      <text class="label">已选人数:</text>
+      <text>{{topic.currentStudents}}人</text>
+    </view>
+    <view class="info-row">
+      <text class="label">届次:</text>
+      <text>{{topic.year}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">课题描述</view>
+    <view class="content">{{topic.description || '暂无描述'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">要求</view>
+    <view class="content">{{topic.requirements || '暂无要求'}}</view>
+  </view>
+
+  <view class="btn-box" wx:if="{{topic.status === 1 && topic.currentStudents < topic.maxStudents}}">
+    <button class="btn-primary" bindtap="selectTopic">选择该课题</button>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">选题学生</view>
+    <view class="page-subtitle">管理选择你课题的学生</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box"><view class="loading-spinner"></view></view>
+  <view wx:elif="{{students.length === 0}}" class="empty-box">
+    <text class="empty-icon">👥</text><text class="empty-text">暂无学生选题</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{students}}" wx:key="id">
+      <view class="topic-top">
+        <view>
+          <view class="topic-title">{{item.studentName}}</view>
+          <view class="topic-teacher">学号: {{item.username}} | 第{{item.orderNum}}志愿</view>
+        </view>
+        <view class="tag {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="topic-bottom" wx:if="{{item.status === 0}}">
+        <view></view>
+        <view class="topic-btns">
+          <button class="btn-sm btn-pass" bindtap="confirm" data-id="{{item.id}}" data-status="1">确认</button>
+          <button class="btn-sm btn-reject" bindtap="confirm" data-id="{{item.id}}" data-status="2">拒绝</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/student/topic-list/topic-list",
+    "pages/student/topic-detail/topic-detail",
+    "pages/student/my-topic/my-topic",
+    "pages/student/proposal/proposal",
+    "pages/student/midterm/midterm",
+    "pages/student/thesis/thesis",
+    "pages/student/defense/defense",
+    "pages/student/grade/grade",
+    "pages/student/announcement/announcement",
+    "pages/teacher/topic-manage/topic-manage",
+    "pages/teacher/topic-students/topic-students",
+    "pages/teacher/proposal-review/proposal-review",
+    "pages/teacher/midterm-review/midterm-review",
+    "pages/teacher/thesis-review/thesis-review",
+    "pages/teacher/score-manage/score-manage",
+    "pages/teacher/defense/defense",
+    "pages/admin/user-manage/user-manage",
+    "pages/admin/major-manage/major-manage",
+    "pages/admin/class-manage/class-manage",
+    "pages/admin/topic-manage/topic-manage",
+    "pages/admin/topic-statistics/topic-statistics",
+    "pages/admin/defense-manage/defense-manage",
+    "pages/admin/grade-statistics/grade-statistics",
+    "pages/admin/announcement/announcement"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4a90d9",
+    "navigationBarTitleText": "毕业设计系统",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

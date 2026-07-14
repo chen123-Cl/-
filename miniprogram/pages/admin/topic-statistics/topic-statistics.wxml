@@ -1,0 +1,22 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">选题统计</view>
+    <view class="page-subtitle">查看选题数据统计</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="loading-spinner"></view>
+  </view>
+  <view wx:else>
+    <view class="form-card">
+      <view class="info-row">
+        <text class="info-label">总选题数</text>
+        <text class="info-value">{{stats.totalSelections || 0}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">已确认数</text>
+        <text class="info-value">{{stats.confirmed || 0}}</text>
+      </view>
+    </view>
+  </view>
+</view>

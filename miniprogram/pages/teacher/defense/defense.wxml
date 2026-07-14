@@ -1,0 +1,22 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">答辩管理</view>
+    <view class="page-subtitle">管理答辩学生评分</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box"><view class="loading-spinner"></view></view>
+  <view wx:elif="{{members.length === 0}}" class="empty-box">
+    <text class="empty-icon">📋</text><text class="empty-text">暂无答辩学生</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{members}}" wx:key="id">
+      <view class="topic-top">
+        <view class="topic-title">{{item.studentName}}</view>
+        <view class="topic-teacher">第{{item.sortOrder}}位</view>
+      </view>
+      <view class="topic-bottom">
+        <button class="btn-sm btn-primary" bindtap="inputScore" data-studentid="{{item.studentId}}" data-groupid="{{item.groupId}}">评分</button>
+      </view>
+    </view>
+  </view>
+</view>

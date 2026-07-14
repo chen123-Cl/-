@@ -1,0 +1,53 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">用户管理</view>
+    <view class="page-subtitle">管理系统用户账号</view>
+  </view>
+
+  <button class="toggle-btn" bindtap="toggleForm">{{showForm ? '收起表单' : '添加用户'}}</button>
+
+  <view wx:if="{{showForm}}" class="form-card">
+    <view class="form-group">
+      <text class="form-label">用户名/学号/工号</text>
+      <input class="form-input" placeholder="请输入" value="{{form.username}}" bindinput="onInput" data-field="username" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">姓名</text>
+      <input class="form-input" placeholder="请输入" value="{{form.name}}" bindinput="onInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">角色</text>
+      <picker range="{{['管理员','教师','学生']}}" value="{{form.role}}" bindchange="onRoleChange">
+        <view class="form-input">{{['管理员','教师','学生'][form.role]}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">手机号</text>
+      <input class="form-input" placeholder="请输入" value="{{form.phone}}" bindinput="onInput" data-field="phone" />
+    </view>
+    <button class="btn-success" bindtap="submit">提交</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="loading-spinner"></view>
+  </view>
+  <view wx:elif="{{users.length === 0}}" class="empty-box">
+    <text class="empty-icon">👥</text>
+    <text class="empty-text">暂无用户数据</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{users}}" wx:key="id">
+      <view class="topic-top">
+        <view style="flex:1;">
+          <view class="topic-title">{{item.name}}</view>
+          <view class="topic-teacher">{{item.username}} | {{item.roleText}}</view>
+        </view>
+      </view>
+      <view class="topic-bottom">
+        <view class="topic-btns">
+          <button class="btn-sm btn-reject" bindtap="deleteUser" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

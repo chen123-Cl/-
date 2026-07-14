@@ -1,0 +1,40 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">中期检查</view>
+    <view class="page-subtitle">提交和查看中期检查报告</view>
+  </view>
+
+  <button class="toggle-btn" bindtap="toggleForm">
+    <text>{{showForm ? '收起' : '+ 提交中期检查'}}</text>
+  </button>
+
+  <view wx:if="{{showForm}}" class="form-card">
+    <view class="form-group">
+      <text class="form-label">进度说明</text>
+      <textarea class="form-textarea" placeholder="请描述当前进度" value="{{form.progress}}" bindinput="onProgressInput" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">遇到问题</text>
+      <textarea class="form-textarea" placeholder="请描述遇到的问题" value="{{form.problem}}" bindinput="onProblemInput" />
+    </view>
+    <button class="btn-success" bindtap="submit">提交</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box"><view class="loading-spinner"></view></view>
+  <view wx:elif="{{midterms.length === 0}}" class="empty-box">
+    <text class="empty-icon">✅</text><text class="empty-text">暂无中期检查</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{midterms}}" wx:key="id">
+      <view class="topic-top">
+        <view class="topic-title">中期检查</view>
+        <view class="tag {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="topic-desc"><text style="color:#999">进度:</text> {{item.progress}}</view>
+      <view class="topic-desc"><text style="color:#999">问题:</text> {{item.problem}}</view>
+      <view wx:if="{{item.teacherComment}}" class="comment-box">
+        <text class="comment-label">教师评语</text>{{item.teacherComment}}
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,258 @@
+page {
+  background-color: #f0f2f5;
+  font-size: 28rpx;
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========== 容器 ========== */
+.container {
+  padding: 24rpx;
+  min-height: 100vh;
+}
+
+/* ========== 卡片 ========== */
+.card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+/* ========== 按钮 ========== */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border: none;
+  letter-spacing: 2rpx;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border: none;
+}
+
+.btn-success::after {
+  border: none;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border: none;
+}
+
+.btn-danger::after {
+  border: none;
+}
+
+.btn-default {
+  background-color: #f5f6fa;
+  color: #666;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border: none;
+}
+
+.btn-default::after {
+  border: none;
+}
+
+/* ========== 标签 ========== */
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.tag-pending {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.tag-pass {
+  background-color: #e8f5e9;
+  color: #43a047;
+}
+
+.tag-reject {
+  background-color: #fce4ec;
+  color: #e53935;
+}
+
+/* ========== 表单 ========== */
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #555;
+  margin-bottom: 12rpx;
+  display: block;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #f9fafb;
+  transition: border-color 0.3s;
+}
+
+.form-input-focus {
+  border-color: #667eea;
+  background-color: #fff;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 220rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #f9fafb;
+}
+
+/* ========== 标题 ========== */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 20rpx;
+}
+
+/* ========== 列表项 ========== */
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-state text {
+  color: #aaa;
+  font-size: 28rpx;
+  margin-top: 16rpx;
+}
+
+/* ========== 布局 ========== */
+.flex-row {
+  display: flex;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* ========== Tab栏 ========== */
+.tab-bar {
+  display: flex;
+  background-color: #fff;
+  margin-bottom: 24rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #999;
+  border-bottom: 4rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  color: #667eea;
+  font-weight: 600;
+  border-bottom-color: #667eea;
+}
+
+/* ========== 信息行 ========== */
+.info-row {
+  display: flex;
+  padding: 14rpx 0;
+  font-size: 28rpx;
+}
+
+.info-label {
+  color: #999;
+  width: 180rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #333;
+  flex: 1;
+}
+
+/* ========== 评论区 ========== */
+.comment-box {
+  margin-top: 16rpx;
+  padding: 20rpx;
+  background-color: #f9fafb;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.comment-label {
+  color: #999;
+  font-size: 24rpx;
+  margin-bottom: 8rpx;
+  display: block;
+}

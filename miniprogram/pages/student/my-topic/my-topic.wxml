@@ -1,0 +1,24 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="page-title">我的选题</view>
+    <view class="page-subtitle">查看你的选题状态</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="loading-spinner"></view>
+  </view>
+  <view wx:elif="{{selections.length === 0}}" class="empty-box">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无选题记录</text>
+  </view>
+  <view wx:else>
+    <view class="topic-card" wx:for="{{selections}}" wx:key="id">
+      <view class="topic-top">
+        <view class="topic-title">{{item.topicTitle}}</view>
+        <view class="tag {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="topic-teacher">第{{item.orderNum}}志愿</view>
+      <view wx:if="{{item.confirmTime}}" class="topic-desc">确认时间: {{item.confirmTime}}</view>
+    </view>
+  </view>
+</view>
